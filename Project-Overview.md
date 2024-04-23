@@ -1,10 +1,10 @@
-### Project Description
+## Project Description
 * upload gif animations from computer
 * react to proximity sensor - change display to e.g. "warning too close"
 * accelerometer sensor for orientation - upright = display on, lying flat = display off
 * time synchronisation for the displays
 
-### Key Performance Indications (KPIs)
+## Key Performance Indications (KPIs)
 1. A single synchronised image can be displayed across the 9 M5Core2 displays
 2. Allows user to choose custom animation (.gif file) to display using a graphical user interface
 3. Images chosen to be displayed are sent wirelessly to the 9 M5Core2 displays (using bluetooth)
