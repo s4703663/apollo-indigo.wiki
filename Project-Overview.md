@@ -11,3 +11,13 @@
 4. Can sense orientation of display and power off when required
 5. Can sense proximity of viewer to change the display shown
 6. Allows user to configure the behaviour of the display when orientation and proximity changes
+
+## System Overview
+
+## Sensor Integration
+
+## Wireless Network Communication
+
+## Algorithm Schemes
+
+## DIKW Pyramid Abstration
