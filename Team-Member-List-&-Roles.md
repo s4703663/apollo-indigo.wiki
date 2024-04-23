@@ -1,5 +1,5 @@
-Samuel Lee
+# Samuel Lee
 
-Michael Jones
+# Michael Jones
 
-## Team Photo
+# Team Photo
