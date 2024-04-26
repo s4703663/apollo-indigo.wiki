@@ -23,4 +23,7 @@
 ## DIKW Pyramid Abstration
 
 ## Equipment
+* 9x M5Core2
+* 1x NRF52840DK
+* Sensor (tbd)
 
