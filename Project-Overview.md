@@ -1,3 +1,4 @@
+# Project Ovewview
 ## Project Description
 * upload gif animations from computer
 * react to proximity sensor - change display to e.g. "warning too close"
@@ -21,3 +22,5 @@
 ## Algorithm Schemes
 
 ## DIKW Pyramid Abstration
+
+# Equipment
