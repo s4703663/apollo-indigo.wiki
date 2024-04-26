@@ -22,3 +22,5 @@
 
 ## DIKW Pyramid Abstration
 
+## Equipment
+
