@@ -21,3 +21,4 @@
 ## Algorithm Schemes
 
 ## DIKW Pyramid Abstration
+
