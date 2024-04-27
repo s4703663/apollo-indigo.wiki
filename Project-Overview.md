@@ -1,8 +1,17 @@
+# Apollo-Indigo
+### Cu.1: Synchronised Multi-Display with 9 M5Core2 Devices Connected via Bluetooth
+
 ## Project Description
-* upload gif animations from computer
-* react to proximity sensor - change display to e.g. "warning too close"
-* accelerometer sensor for orientation - upright = display on, lying flat = display off
-* time synchronisation for the displays
+A panel of 9 M5Core2 devices are arranged in a 3x3 grid to produce a single, synchronised display for images and animations. Each M5Core2 acts as a "Display Node", and uses Bluetooth to receive image display data from the nRF52840DK board, which acts as the "Base Node". The Base Node receives image data from a PC connected via USB, and dissects this image into a 3x3 grid before sending each grid cell to the corresponding Display Node. Graphical user interface (GUI) software is created for the PC to allow a user to select an image or animation (GIF) file to be displayed.
+
+Additionally, one Display Node also acts as an "Ultrasonic Node", connected to an ultrasonic sensor. This measures the distance of an object or person in front of the multi-display, and relays this information back to the Base Node via Bluetooth. The Base Node creates an image containing this distance as text to be dissected and sent to each Display Node like any other image. The GUI allows 3 different options for the multi-display:
+* Display image/animation file
+* Display distance measurement
+* Display nothing (black screen)
+
+Each Display Node also makes use of the onboard accelerometer to determine its orientation. The multi-display should only be on if it is in an upright orientation. If it is lying flat, then the display turns off. If the display is upside down, the image will be flipped to compensate accordingly.
+
+The Display Nodes and Base Node are programmed with Zephyr RTOS. Time syncrhonisation is used for the displays.
 
 ## Key Performance Indications (KPIs)
 1. A single synchronised image can be displayed across the 9 M5Core2 displays
