@@ -17,9 +17,10 @@ The Display Nodes and Base Node are programmed with Zephyr RTOS. Time syncrhonis
 1. A single synchronised image can be displayed across the 9 M5Core2 displays
 2. Allows user to choose custom animation (.gif file) to display using a graphical user interface
 3. Images chosen to be displayed are sent wirelessly to the 9 M5Core2 displays (using bluetooth)
-4. Can sense orientation of display and power off when required
-5. Can sense proximity of viewer to change the display shown
-6. Allows user to configure the behaviour of the display when orientation and proximity changes
+4. Can sense proximity of viewer and display the distance
+5. Can sense orientation of display
+6. Display becomes blank when lain flat
+7. Display reverses orientation when upside down (to display an upright image to the viewer)
 
 ## System Overview
 ### Hardware Architecture
@@ -56,8 +57,18 @@ Display Node 1 (the Ultrasonic Node) has a second thread running to calculate di
 ![FlowChart-DisplayNodeThread](https://github.com/s4703663/apollo-indigo/assets/53590780/7f811c42-46ab-4cb7-be5d-4cd403c55834)
 
 ## Sensor Integration
+The sensors used are:
+* Ultrasonic sensor (externally attached to Ultrasonic Node M5Core2)
+* Accelerometer (onboard each Display Node M5Core2)
+
+### Ultrasonic Sensor
+The ultrasonic sensor is connected to an Ultrasonic Node via ...
+
+### Accelerometer
+The M5Core2's onboard accelerometer can be used to determine its orientation from the acceleration due to Earth's gravity. ...
 
 ## Wireless Network Communication
+...
 
 ## Algorithm Schemes
 
