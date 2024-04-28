@@ -4,8 +4,10 @@
 - Bluetooth Communication to M5Core2's using nrf52840dk
 
 ### Michael Jones
-- M5Core2 synchronisation
-- Sensor incoporation (different display modes)
+- M5Core2 display and synchronisation
+- Sensor incoporation (ultrasonic sensor and M5Core2 onboard accelerometer)
+
+This involvement is justified as the M5Core2 displays are the core part of the project, without which there would be no multi-display. Due to my experience with the M5Core2 in prac 3, I should be capable of fulfilling this role. Similarly, I also have similar experience with the ultrasonic sensor from prace 3.
 
 ### NOTE WILL NEED TO EXPAND ^^^^
 
