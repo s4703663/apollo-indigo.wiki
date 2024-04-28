@@ -62,10 +62,12 @@ The sensors used are:
 * Accelerometer (onboard each Display Node M5Core2)
 
 ### Ultrasonic Sensor
-The ultrasonic sensor is connected to an Ultrasonic Node via ...
+The ultrasonic sensor is connected to the Ultrasonic Node (M5Core2) via the JST connector (pins 32 and 33). Pin 33 is used for the trigger and pin 32 is used for the echo response. The time measured between these two digital pulses can be used to calculate distance.
+
+The ultrasonic sensor is mounted to the panel that holds all 9 M5Core2 devices in places, pointing in the same direction as the screens.
 
 ### Accelerometer
-The M5Core2's onboard accelerometer can be used to determine its orientation from the acceleration due to Earth's gravity. ...
+The M5Core2's onboard accelerometer can be used to determine its orientation from the acceleration due to Earth's gravity. This produces acceleration data in 3 channels for the x, y and z axes, which represents an acceleration vector in 3D space. This cartesian coordinates for this vector can be converted to spherical coordinates to determine orientation.
 
 ## Wireless Network Communication
 The communication scheme used between the PC and Base Node is defined by our custom Hardware Controller Interface (HCI).
@@ -106,6 +108,7 @@ The specific message types that can be sent with the above message scheme are fo
 The length is not required to be sent as this can be encoded in the message type.  E.g. For sending image messages, the full 14 bytes will always be used for the data section.  For sending ultrasonic distance, the length will always be 4 bytes (32 bit floating point value).  The data size is limited to 14 bytes since BLE mesh networks have a maximum payload of 15 bytes.  Large images are segmented into 14-byte chunks (zero padded at the end for the last chunk), and sent as individual packets.  The sequence number is incremented for each subsequent packet sent to help with reconstructing the packets on the other side in the correct order.
 
 ## Algorithm Schemes
+Time synchronisation algorithms are used to ensure each screen in the multi-display is synchronised with each other.
 
 ## DIKW Pyramid Abstration
 #### Data
