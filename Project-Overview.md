@@ -73,6 +73,10 @@ The M5Core2's onboard accelerometer can be used to determine its orientation fro
 ## Algorithm Schemes
 
 ## DIKW Pyramid Abstration
+#### Data
+#### Information
+#### Knowledge
+#### Wisdom
 
 ## Equipment
 * 9x M5Core2
