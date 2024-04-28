@@ -74,9 +74,29 @@ The M5Core2's onboard accelerometer can be used to determine its orientation fro
 
 ## DIKW Pyramid Abstration
 #### Data
+* Image / animations (.gif files)
+* Distance measurements (ultrasonic sensor)
+* Orientation measurements (accelerometer)
+* Bluetooth data to communicate between base node and display nodes
+* Time synchronisation data for display coordination
 #### Information
+* Image breakdown into 3x3 grid
+* Distance data translated text for display
+* Orientation data used to adjust displayed image orientation
+* GUI to select display image
+* Programming framework and tools (Zephyr RTOS)
 #### Knowledge
+* 
+* Interpretation of ultrasonic sensor data into distance and text
+* Interpretation of accelerometer data into orientation
+* Knowldege of how orientation affects display behaviour
+* Integration of hardware components (nrf52840DK, M5Core2, Ultrasonic Sensor)
+
 #### Wisdom
+* Incorporation of sensors for real-time readings and updates
+* Optimisation of data tranmission protocols for efficient wireless communication
+* Effective system design for seamless synchronisation and functionality
+* Effective GUI design for intuitive interaction and selection of display image
 
 ## Equipment
 * 9x M5Core2
