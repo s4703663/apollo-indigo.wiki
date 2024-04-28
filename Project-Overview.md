@@ -77,5 +77,5 @@ The M5Core2's onboard accelerometer can be used to determine its orientation fro
 ## Equipment
 * 9x M5Core2
 * 1x NRF52840DK
-* Sensor (tbd)
+* 1x Ultrasonic sensor
 
