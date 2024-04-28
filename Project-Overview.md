@@ -68,7 +68,42 @@ The ultrasonic sensor is connected to an Ultrasonic Node via ...
 The M5Core2's onboard accelerometer can be used to determine its orientation from the acceleration due to Earth's gravity. ...
 
 ## Wireless Network Communication
-...
+The communication scheme used between the PC and Base Node is defined by our custom Hardware Controller Interface (HCI).
+| Preamble | Type | Length | Data field |
+| - | - | - | - |
+| 8 bits | 8 bits | 32 bits | (arbitrary) |
+| `0xFF` | (See table below) | 0 -- (2^32 - 1) | Depends on message type |
+
+The specific message types that can be sent using this HCI are found below:
+| Section | Start byte | Type | Length | Data Field | Stop byte |
+| - | - | - | - | - | - |
+| Length | 8 bits | 8 bits | 32 bits | (arbitrary byte length) | 8 bits |
+| Description | `0xFF` | Unique message type identifier | Byte length of data field | Arbitrary data, specific to each message type | `0xFE` |
+| "Set Display Mode" message | `0xFF` | `0x01` | `1` | `0` = "Display Off", `1` = "Display Image", `2` = "Display Distance" | `0xFE` |
+| "Set Image" message | `0xFF` | `0x02` | `2 073 600` | Raw image data for 9 screens, each 320x240 px, with 24 bit colour | `0xFE` |
+
+All Bluetooth communication will make use of a mesh network topology.  This allows arbitrary messages to be sent as part of the "access layer payload".  The Bluetooth mesh architecture is built on top of Bluetooth Low Energy, depicted in the diagram below:
+
+![image](https://github.com/s4703663/apollo-indigo/assets/53590780/24003f3b-433d-4be5-9cc6-fe184027a946)
+
+(from https://novelbits.io/bluetooth-mesh-networking-the-ultimate-guide/)
+
+The structure of a message within this "access layer payload" is defined below.
+| Message Type | Sequence Number | Data |
+| - | - | - |
+| 2 bits | 6 bits | Up to 14 bytes |
+
+The specific message types that can be sent with the above message scheme are found below:
+
+| Section | Message Type | Sequence Number | Data |
+| - | - | - | - |
+| Length | 2 bits | 6 bits | Up to 14 bytes |
+| Description | Unique message type identifier | Incrementing sequence number used for packet reconstruction | Arbitrary data, specific to eahc message type |
+| "Set Display Mode" message | `0b01` | `0` | Single byte:<br /> `0` = "Display Off", `1` = "Display Image", `2` = "Display Distance" |
+| "Set Image" message | `0b10` | `0` -- `63` | 14 bytes containing the image data segment (zero padded at end if necessary) |
+| "Distance" message | `0b11` | `0` | 4 bytes:<br />32-bit floating point number for distance (in metres) |
+
+The length is not required to be sent as this can be encoded in the message type.  E.g. For sending image messages, the full 14 bytes will always be used for the data section.  For sending ultrasonic distance, the length will always be 4 bytes (32 bit floating point value).  The data size is limited to 14 bytes since BLE mesh networks have a maximum payload of 15 bytes.  Large images are segmented into 14-byte chunks (zero padded at the end for the last chunk), and sent as individual packets.  The sequence number is incremented for each subsequent packet sent to help with reconstructing the packets on the other side in the correct order.
 
 ## Algorithm Schemes
 
