@@ -86,7 +86,6 @@ The M5Core2's onboard accelerometer can be used to determine its orientation fro
 * GUI to select display image
 * Programming framework and tools (Zephyr RTOS)
 #### Knowledge
-* 
 * Interpretation of ultrasonic sensor data into distance and text
 * Interpretation of accelerometer data into orientation
 * Knowldege of how orientation affects display behaviour
