@@ -135,6 +135,8 @@ Time synchronisation algorithms are used to ensure each screen in the multi-disp
 * Effective system design for seamless synchronisation and functionality
 * Effective GUI design for intuitive interaction and selection of display image
 
+![image](https://github.com/s4703663/apollo-indigo/assets/142983300/d217008a-9be5-4f32-8de2-a979a0c0a82b)
+
 ## Equipment
 * 9x M5Core2
 * 1x NRF52840DK
