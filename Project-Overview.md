@@ -142,3 +142,5 @@ Time synchronisation algorithms are used to ensure each screen in the multi-disp
 * 1x NRF52840DK
 * 1x HC-SR04 Ultrasonic Sensor
 
+
+***
