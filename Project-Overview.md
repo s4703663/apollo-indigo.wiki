@@ -1,22 +1,23 @@
 # Apollo-Indigo
-### Cu.1: Synchronised Multi-Display with 9 M5Core2 Devices Connected via Bluetooth
+### Cu.1: Synchronised Multi-Display with 9 M5Core2 Devices Connected via MQTT (Wifi Protocol)
 
 ## Project Description
-A panel of 9 M5Core2 devices are arranged in a 3x3 grid to produce a single, synchronised display for images and animations. Each M5Core2 acts as a "Display Node", and uses Bluetooth to receive image display data from the nRF52840DK board, which acts as the "Base Node". The Base Node receives image data from a PC connected via USB, and dissects this image into a 3x3 grid before sending each grid cell to the corresponding Display Node. Graphical user interface (GUI) software is created for the PC to allow a user to select an image or animation (GIF) file to be displayed.
+A panel of 9 M5Core2 devices are arranged in a 3x3 grid to produce a single, synchronised display for images and animations. Each M5Core2 acts as a "Display Node", and uses the MQTT protocol to receive image display data from a Graphical user interface (GUI). The GUI software is created for the PC to allow a user to select an image or animation (GIF) file to be displayed. The software dissects this image into a 3x3 grid before sending each grid cell to the corresponding Display Node.
 
-Additionally, one Display Node also acts as an "Ultrasonic Node", connected to an ultrasonic sensor. This measures the distance of an object or person in front of the multi-display, and relays this information back to the Base Node via Bluetooth. The Base Node creates an image containing this distance as text to be dissected and sent to each Display Node like any other image. The GUI allows 3 different options for the multi-display:
-* Display image/animation file
+Additionally, one Display Node also acts as an "Ultrasonic Node", connected to an ultrasonic sensor. This measures the distance of an object or person in front of the multi-display, and relays this information back to the GUI via Wifi. The GUI Software creates an image containing this distance as text to be dissected and sent to each Display Node like any other image. The GUI allows 4 different user specified options for the multi-display:
+* Display image
+* Display animation file
 * Display distance measurement
 * Display nothing (black screen)
 
 Each Display Node also makes use of the onboard accelerometer to determine its orientation. The multi-display should only be on if it is in an upright orientation. If it is lying flat, then the display turns off. If the display is upside down, the image will be flipped to compensate accordingly.
 
-The Display Nodes and Base Node are programmed with Zephyr RTOS. Time syncrhonisation is used for the displays.
+The Display Nodes are programmed with Zephyr RTOS. Time syncrhonisation is used for the displays.
 
 ## Key Performance Indications (KPIs)
 1. A single synchronised image can be displayed across the 9 M5Core2 displays
 2. Allows user to choose custom animation (.gif file) to display using a graphical user interface
-3. Images chosen to be displayed are sent wirelessly to the 9 M5Core2 displays (using bluetooth)
+3. Images chosen to be displayed are sent wirelessly to the 9 M5Core2 displays (using MQTT)
 4. Can sense proximity of viewer and display the distance
 5. Can sense orientation of display
 6. Display becomes blank when lain flat
@@ -34,7 +35,7 @@ Software Flow Chart Legend
 ![FlowChart-legend](https://github.com/s4703663/apollo-indigo/assets/53590780/158b40e2-4464-4b6a-82f4-f38590e8db8f)
 
 #### PC Software
-The PC software will provide a graphical user interface to trigger the execution of code that communicates with the base node. User events such as clicking a dropdown item, intering text input, or selecting a file from a dialog box will trigger these events.
+The PC software will provide a graphical user interface to trigger the execution of code that communicates with the base node. User events such as clicking a dropdown item, entering text input, or selecting a file from a dialog box will trigger these events.
 
 ![FlowChart-PC](https://github.com/s4703663/apollo-indigo/assets/53590780/5b492cd6-b44e-45a5-80c5-25893d34b054)
 
