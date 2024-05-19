@@ -116,31 +116,27 @@ Time synchronisation algorithms are used to ensure each screen in the multi-disp
 * Image / animations (.gif files)
 * Distance measurements (ultrasonic sensor)
 * Orientation measurements (accelerometer)
-* Bluetooth data to communicate between base node and display nodes
-* Time synchronisation data for display coordination
+* Time synchronisation data 
 #### Information
 * Image breakdown into 3x3 grid
-* Distance data translated text for display
+* Distance data translated text
 * Orientation data used to adjust displayed image orientation
 * GUI to select display image
 * Programming framework and tools (Zephyr RTOS)
 #### Knowledge
 * Interpretation of ultrasonic sensor data into distance and text
 * Interpretation of accelerometer data into orientation
-* Knowldege of how orientation affects display behaviour
-* Integration of hardware components (nrf52840DK, M5Core2, Ultrasonic Sensor)
-
+* Integration of hardware components (M5Core2, Ultrasonic Sensor)
 #### Wisdom
 * Incorporation of sensors for real-time readings and updates
 * Optimisation of data tranmission protocols for efficient wireless communication
-* Effective system design for seamless synchronisation and functionality
-* Effective GUI design for intuitive interaction and selection of display image
+* Effective system design for seamless synchronisation
+* Effective GUI design for selection of display image and mode
 
 ![image](https://github.com/s4703663/apollo-indigo/assets/142983300/d217008a-9be5-4f32-8de2-a979a0c0a82b)
 
 ## Equipment
 * 9x M5Core2
-* 1x NRF52840DK
 * 1x HC-SR04 Ultrasonic Sensor
 
 
