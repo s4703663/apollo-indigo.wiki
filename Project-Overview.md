@@ -108,6 +108,13 @@ The specific message types that can be sent with the above message scheme are fo
 
 The length is not required to be sent as this can be encoded in the message type.  E.g. For sending image messages, the full 14 bytes will always be used for the data section.  For sending ultrasonic distance, the length will always be 4 bytes (32 bit floating point value).  The data size is limited to 14 bytes since BLE mesh networks have a maximum payload of 15 bytes.  Large images are segmented into 14-byte chunks (zero padded at the end for the last chunk), and sent as individual packets.  The sequence number is incremented for each subsequent packet sent to help with reconstructing the packets on the other side in the correct order.
 
+| topic | publisher | subscriber | use |
+| - | - | - | - |
+| "imgx" | GUI | M5Core2 | where x corresponds to a number 1 - 9 for the array of displays |
+| "distance" | GUI, M5Core2 | M5Core2, GUI | when ultrasonic data is received from the M5Core2, the GUI creates an image and publishes back |
+| "mode" | GUI | M5Core2 | publishes a user specified mode (0 display off, 1 display image, 2 display animation, 3 display distance) |
+| "heartbeat" | GUI | M5Core2 | periodically publishes a count up number every second |
+
 ## Algorithm Schemes
 Time synchronisation algorithms are used to ensure each screen in the multi-display is synchronised with each other.
 
