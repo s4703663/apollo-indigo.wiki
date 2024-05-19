@@ -35,7 +35,7 @@ Software Flow Chart Legend
 ![FlowChart-legend](https://github.com/s4703663/apollo-indigo/assets/53590780/158b40e2-4464-4b6a-82f4-f38590e8db8f)
 
 #### PC Software
-The PC software will provide a graphical user interface to trigger the execution of code that communicates with the base node. User events such as clicking a dropdown item, entering text input, or selecting a file from a dialog box will trigger these events.
+The PC software will provide a graphical user interface to trigger the execution of code that communicates with the display nodes. User events such as clicking a dropdown item, entering text input, or selecting a file from a dialog box will trigger these events.
 
 ![FlowChart-PC](https://github.com/s4703663/apollo-indigo/assets/53590780/5b492cd6-b44e-45a5-80c5-25893d34b054)
 
