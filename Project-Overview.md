@@ -20,8 +20,7 @@ The Display Nodes are programmed with Zephyr RTOS. Time syncrhonisation algorith
 3. Images chosen to be displayed are sent wirelessly to the 9 M5Core2 displays
 4. Can sense proximity of viewer and display the distance
 5. Can sense orientation of display
-6. Display becomes blank when lain flat
-7. Display reverses orientation when upside down (to display an upright image to the viewer)
+6. Display reverses orientation when upside down (to display an upright image to the viewer)
 
 ## System Overview
 ### Hardware Architecture
