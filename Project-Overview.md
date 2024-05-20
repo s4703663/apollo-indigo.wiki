@@ -29,6 +29,8 @@ A high-level Block diagram for all hardware components used and how they communi
 
 ![FinalBlockDiagram](https://github.com/s4703663/apollo-indigo/assets/53590780/3d4564ef-22cc-4e08-8002-a6566a0a9b35)
 
+The MQTT broker runs on the Personal Computer, so messages published from the Ultrasonic Node to the "distance" and "orientation" topics are first transmitted to the broker, which distributes these messages to all the subscribed Display Nodes.
+
 ### Software Implementation
 Software Flow Chart Legend
 
