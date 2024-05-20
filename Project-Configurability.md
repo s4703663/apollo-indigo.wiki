@@ -16,3 +16,12 @@ Additionally, because Display Node 1 doubles as the Ultrasonic Node, the additio
 | Display Node 9 | `west build -b m5stack_core2 apps/display -DEXTRA_CONF_FILE=overlay-display9.conf -p auto` |
 
 ## Other Configurations
+There are 3 other newly defined `Kconfig` options for this project:
+- `CONFIG_WIFI_SSID`
+- `CONFIG_WIFI_PSK`
+- `CONFIG_MQTT_BROKER_ADDRESS`
+
+All 3 configurations take strings and are set in the main `prj.conf` file. If a different WiFi Network is used, the SSID and PSK will need to be updated, along with the MQTT broker address (IP address).
+
+## Source Code
+All source code is found under `/DisplayNode/mycode/apps/display/`.
