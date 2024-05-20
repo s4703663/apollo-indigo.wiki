@@ -53,7 +53,7 @@ Display Node 1 (the Ultrasonic Node) has an additional thread running to calcula
 ## Sensor Integration
 The sensors used are:
 * Ultrasonic sensor (externally attached to Ultrasonic Node M5Core2)
-* Accelerometer (onboard each Display Node M5Core2)
+* Accelerometer (onboard Ultrasonic Node M5Core2)
 
 ### Ultrasonic Sensor
 The ultrasonic sensor is connected to the Ultrasonic Node (M5Core2) via the JST connector (pins 32 and 33). Pin 33 is used for the trigger and pin 32 is used for the echo response. The time measured between these two digital pulses can be used to calculate distance.
