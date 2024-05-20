@@ -78,6 +78,10 @@ The format of the messages for each topic is described below.
 | Topic | Description | Message Contents |
 | - | - | - |
 | `"mode"` | Which display mode the Display Node should be set to. | `"0"` for "Display Off"<br />`"1"` for "Display Image"<br />`"2"` for "Display Animation"<br />`"3"` for "Display Distance" |
+| `"img{n}"` | Uncompressed binary image data for Display Node `{n}` to display an image. | Raw binary data in RGB-888 format for a 320x240 display. |
+| `"anim{n}"` | Uncompressed binary image data for Display Node `{n}` to display 1 frame of an animation. | The first byte of the message contains the frame number (0-5) for up to 6 frames. This is followed by raw binary data in RGB-888 format for a 320x240 display. |
+| `"distance"` | Ultrasonic distance measurement in metres | ASCII text representation of a decimal number |
+| `"orientation"` | Orientation of the display | `"0"` For normal "upright" orientation<br />`"1"` For "upside-down" orientation. |
 
 The communication scheme used between the PC and Base Node is defined by our custom Hardware Controller Interface (HCI).
 | Preamble | Type | Length | Data field |
