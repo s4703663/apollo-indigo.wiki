@@ -32,3 +32,5 @@ Getting the multi-display to reverse orientation is more challenging than you mi
 
 ## Ultrasonic Node (M5Core2)
 Begun writing test code for calculating distance using the ultrasonic sensor - code in progress. See `DisplayNode/mycode/apps/test/distance` directory.
+
+The final implementation of the code for the ultrasonic sensor is done using Zephyr's sensor driver API. The code for it is found under `/DisplayNode/mycode/drivers/sensor/hc_sr04/`. This allows ultrasonic sensor measurements to be taken using the Zephyr's generic `sensor_sample_fetch()` and `sensor_channel_get()` sensor API functions for the `SENSOR_CHAN_DISTANCE` channel.
