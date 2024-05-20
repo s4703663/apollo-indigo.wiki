@@ -1,6 +1,9 @@
 ## PC Software
-Basic layout of GUI is programmed (with image widgets and buttons). See `GUI` directory.
-GUI has full base functionality including selecting image / animation, a send button to publish the respective data over MQTT and selection of display modes
+Basic layout of GUI is programmed (with image widgets and buttons). See `GUI` directory
+.
+GUI has full base functionality including selecting image / animation from the local PC, and a send button to publish the respective data over MQTT. The software processes the images and animations by extracting a user input number of frames (default 6 frames if not specified), then resizes these images to the correct ratio of the full 3x3 display (960 x 720 pixels). The image is then split into 9 equal grids (320 x 240) then converts to a byte array of RGB data which is used to send over MQTT.
+
+The GUI also allows the display mode to be selected using a drop down menu. When in the distance mode, the GUI receives data subscribed over the topic "distance" and creates an image containing received distance data to be sent back to the displays.
 
 ## Display Node (M5Core2)
 Test code for displaying images on the M5Core2 compiles and flashes correctly. See `DisplayNode/mycode/apps/display` directory.
