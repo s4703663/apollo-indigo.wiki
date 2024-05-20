@@ -27,7 +27,7 @@ The Display Nodes are programmed with Zephyr RTOS. Time syncrhonisation algorith
 ### Hardware Architecture
 A high-level Block diagram for all hardware components used and how they communicate with each other. Note that Display Node 1 doubles as the Ultrasonic Node.
 
-![BlockDiagram](https://github.com/s4703663/apollo-indigo/assets/53590780/b1ce595e-33e1-47d6-8f95-59ad93a4f0f1)
+![FinalBlockDiagram](https://github.com/s4703663/apollo-indigo/assets/53590780/3d4564ef-22cc-4e08-8002-a6566a0a9b35)
 
 ### Software Implementation
 Software Flow Chart Legend
@@ -35,18 +35,18 @@ Software Flow Chart Legend
 ![FlowChart-legend](https://github.com/s4703663/apollo-indigo/assets/53590780/158b40e2-4464-4b6a-82f4-f38590e8db8f)
 
 #### PC Software
-The PC software will provide a graphical user interface to trigger the execution of code that communicates with the display nodes. User events such as clicking a dropdown item, entering text input, or selecting a file from a dialog box will trigger changing display modes or updating image data.
+The PC software provides a graphical user interface to trigger the execution of code that communicates with the display nodes. User events such as clicking a dropdown item, entering text input, or selecting a file from a dialog box triggers changing display modes or updating image (or animation) data.
 
-![FlowChart-PC](https://github.com/s4703663/apollo-indigo/assets/53590780/5b492cd6-b44e-45a5-80c5-25893d34b054)
+![FinalFlowChart-PC](https://github.com/s4703663/apollo-indigo/assets/53590780/3915b357-18f7-4eba-adb7-e71474759bbc)
 
 #### Display Node (M5Core2)
-Each Display Node waits for messages from the GUI and displays image data that it receives.
+Each Display Node waits for messages from the GUI, and displays image and animation data that it receives.
 
-![FlowChart-DisplayNode](https://github.com/s4703663/apollo-indigo/assets/53590780/8cf8f2a1-93c0-4d84-92d0-30eb7807bf88)
+![FinalFlowChart-DisplayNode](https://github.com/s4703663/apollo-indigo/assets/53590780/477835a6-5773-4ec1-b3c1-f84f1c627216)
 
-Display Node 1 (the Ultrasonic Node) has a second thread running to calculate distance from the ultrasonic sensor and relay this back to the GUI.
+Display Node 1 (the Ultrasonic Node) has an additional thread running to calculate distance from the ultrasonic sensor and relay this back to the GUI.
 
-![FlowChart-DisplayNodeThread](https://github.com/s4703663/apollo-indigo/assets/53590780/7f811c42-46ab-4cb7-be5d-4cd403c55834)
+![FlowChart-DisplayNodeThread](https://github.com/s4703663/apollo-indigo/assets/53590780/a7b78665-cad1-4b34-8a4d-a30c4960c877)
 
 ## Sensor Integration
 The sensors used are:
