@@ -70,65 +70,57 @@ MQTT messaging is used for all communication between the Personal Computer and e
 - `"anim{n}"`, where `{n}` is the Display Node number (1 through 9)
 - `"distance"`
 - `"orientation"`
+- `"heartbeat"`
 
 Note that when the orientation flips, each display node has to display a different image (e.g. the top left grid becomes the bottom right grid). Therefore, Display Node 1 subscribes to both `"img1"` and `"img9"` (and `"anim1"` and `"anim9"`), etc.
 
 The format of the messages for each topic is described below.
 
-| Topic | Description | Message Contents |
-| - | - | - |
-| `"mode"` | Which display mode the Display Node should be set to. | `"0"` for "Display Off"<br />`"1"` for "Display Image"<br />`"2"` for "Display Animation"<br />`"3"` for "Display Distance" |
-| `"img{n}"` | Uncompressed binary image data for Display Node `{n}` to display an image. | Raw binary data in RGB-888 format for a 320x240 display. |
-| `"anim{n}"` | Uncompressed binary image data for Display Node `{n}` to display 1 frame of an animation. | The first byte of the message contains the frame number (0-5) for up to 6 frames. This is followed by raw binary data in RGB-888 format for a 320x240 display. |
-| `"distance"` | Ultrasonic distance measurement in metres | ASCII text representation of a decimal number |
-| `"orientation"` | Orientation of the display | `"0"` For normal "upright" orientation<br />`"1"` For "upside-down" orientation. |
-
-The communication scheme used between the PC and Base Node is defined by our custom Hardware Controller Interface (HCI).
-| Preamble | Type | Length | Data field |
-| - | - | - | - |
-| 8 bits | 8 bits | 32 bits | (arbitrary) |
-| `0xFF` | (See table below) | 0 -- (2^32 - 1) | Depends on message type |
-
-The specific message types that can be sent using this HCI are found below:
-| Section | Start byte | Type | Length | Data Field | Stop byte |
-| - | - | - | - | - | - |
-| Length | 8 bits | 8 bits | 32 bits | (arbitrary byte length) | 8 bits |
-| Description | `0xFF` | Unique message type identifier | Byte length of data field | Arbitrary data, specific to each message type | `0xFE` |
-| "Set Display Mode" message | `0xFF` | `0x01` | `1` | `0` = "Display Off", `1` = "Display Image", `2` = "Display Distance" | `0xFE` |
-| "Set Image" message | `0xFF` | `0x02` | `2 073 600` | Raw image data for 9 screens, each 320x240 px, with 24 bit colour | `0xFE` |
-
-All Bluetooth communication will make use of a mesh network topology.  This allows arbitrary messages to be sent as part of the "access layer payload".  The Bluetooth mesh architecture is built on top of Bluetooth Low Energy, depicted in the diagram below:
-
-![image](https://github.com/s4703663/apollo-indigo/assets/53590780/24003f3b-433d-4be5-9cc6-fe184027a946)
-
-(from https://novelbits.io/bluetooth-mesh-networking-the-ultimate-guide/)
-
-The structure of a message within this "access layer payload" is defined below.
-| Message Type | Sequence Number | Data |
-| - | - | - |
-| 2 bits | 6 bits | Up to 14 bytes |
-
-The specific message types that can be sent with the above message scheme are found below:
-
-| Section | Message Type | Sequence Number | Data |
-| - | - | - | - |
-| Length | 2 bits | 6 bits | Up to 14 bytes |
-| Description | Unique message type identifier | Incrementing sequence number used for packet reconstruction | Arbitrary data, specific to eahc message type |
-| "Set Display Mode" message | `0b01` | `0` | Single byte:<br /> `0` = "Display Off", `1` = "Display Image", `2` = "Display Distance" |
-| "Set Image" message | `0b10` | `0` -- `63` | 14 bytes containing the image data segment (zero padded at end if necessary) |
-| "Distance" message | `0b11` | `0` | 4 bytes:<br />32-bit floating point number for distance (in metres) |
-
-The length is not required to be sent as this can be encoded in the message type.  E.g. For sending image messages, the full 14 bytes will always be used for the data section.  For sending ultrasonic distance, the length will always be 4 bytes (32 bit floating point value).  The data size is limited to 14 bytes since BLE mesh networks have a maximum payload of 15 bytes.  Large images are segmented into 14-byte chunks (zero padded at the end for the last chunk), and sent as individual packets.  The sequence number is incremented for each subsequent packet sent to help with reconstructing the packets on the other side in the correct order.
-
-| Topic | Publisher | Subscriber | use |
-| - | - | - | - |
-| imgx | GUI | M5Core2 | where x corresponds to a number 1 - 9 for the array of displays |
-| distance | GUI, M5Core2 | M5Core2, GUI | when ultrasonic data is received from the M5Core2, the GUI creates an image and publishes back |
-| mode | GUI | M5Core2 | publishes a user specified mode (0 display off, 1 display image, 2 display animation, 3 display distance) |
-| heartbeat | GUI | M5Core2 | periodically publishes a count up number every second |
+| Topic | Description | Message Contents | Publisher | Subscriber |
+| - | - | - | - | - |
+| `"mode"` | Which display mode the Display Node should be set to. | `"0"` for "Display Off"<br />`"1"` for "Display Image"<br />`"2"` for "Display Animation"<br />`"3"` for "Display Distance" | GUI | Display Nodes |
+| `"img{n}"` | Uncompressed binary image data for Display Node `{n}` to display an image. | Raw binary data in RGB-888 format for a 320x240 display. | GUI | Display Nodes |
+| `"anim{n}"` | Uncompressed binary image data for Display Node `{n}` to display 1 frame of an animation. | The first byte of the message contains the frame number (0-5) for up to 6 frames. This is followed by raw binary data in RGB-888 format for a 320x240 display. | GUI | Display Nodes |
+| `"distance"` | Ultrasonic distance measurement in metres | ASCII text representation of a decimal number | Ultrasonic Node | Display Nodes |
+| `"orientation"` | Orientation of the display | `"0"` For normal "upright" orientation<br />`"1"` For "upside-down" orientation. | Ultrasonic Node | Display Nodes |
+| `"heartbeat"` | Periodic 1-second update ticks | ASCII text representation of an integer number representing the tick number, which increments every second. | GUI | Display Nodes |
 
 ## Algorithm Schemes
-Time synchronisation algorithms are used to ensure each screen in the multi-display is synchronised with each other.
+Time synchronisation algorithms are used to ensure each screen in the multi-display is synchronised with each other. A `"heartbeat"` message is sent by the GUI every second, which is used to synchronise the clocks of each Display Node. A linear regression is used to find a correlation between the tick number being received and the M5Core2's system clock time. This linear regression helps smooth out any variation in transmission time of a `"hearbeat"` message, and allows you to more accurately predict when the next tick time will occur.
+
+When displaying an animation, the current frame number is chosen to be the current tick number predicted from the linear regression (rounded down to the nearest integer) modulo the total number of frames (usually 6). This way, the animation frames are all kept in sync with each other.
+
+The linear regression algorithm code used is shown below:
+```c
+static int linear_regression(size_t n, uint32_t x[], uint32_t y[], float *m, float *c)
+{
+    float sumx  = 0.0f;  // sum of x
+    float sumx2 = 0.0f;  // sum of x**2
+    float sumxy = 0.0f;  // sum of x * y
+    float sumy  = 0.0f;  // sum of y
+    float sumy2 = 0.0f;
+
+    for (size_t i = 0; i < n; ++i) {
+        sumx  += x[i];       
+        sumx2 += x[i] * x[i];  
+        sumxy += x[i] * y[i];
+        sumy  += y[i];      
+        sumy2 += y[i] * y[i];
+    }
+
+    float denom = n * sumx2 - sumx * sumx;
+    if (denom == 0.f) {
+        *m = 0.f;
+        *c = 0.f;
+        return 1;
+    }
+
+    *m = (n * sumxy - sumx * sumy) / denom;
+    *c = (sumy * sumx2 - sumx * sumxy) / denom;
+
+    return 0;
+}
+```
 
 ## DIKW Pyramid Abstration
 #### Data
