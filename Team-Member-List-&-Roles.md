@@ -1,9 +1,9 @@
 # Team Members
 ### Samuel Lee
 - GUI
-- Bluetooth Communication to M5Core2's using nRF52840DK
+- MQTT Communication to M5Core2's over WiFi
 
-The Bluetooth communication between the devices play a key part in the project. The nRF52840 DK (base node) will act as the central gateway for all devices to communicate and update the graphic to be displayed under various conditions. Due to my experience in the development using this board in pracs 1-3, as well as large amounts of bluetooth functionality in pracs 2 and 3, I should be competent in fulfilling this task. The GUI will also act as the main form of user interaction to change the displays. Since this will be communicating with the base node, I will also be developing this software.
+The MQTT communication between the devices play a key part in the project. The GUI will act as the main form of user interaction to change the displays. The GUI also connects to the MQTT broker to send messages from the user to the M5Core2 devices.
 
 ### Michael Jones
 - M5Core2 display and synchronisation
