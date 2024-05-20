@@ -64,6 +64,21 @@ The ultrasonic sensor is mounted to the panel that holds all 9 M5Core2 devices i
 The M5Core2's onboard accelerometer can be used to determine its orientation from the acceleration due to Earth's gravity. This produces acceleration data in 3 channels for the x, y and z axes, which represents an acceleration vector in 3D space. This cartesian coordinates for this vector can be converted to spherical coordinates to determine orientation.
 
 ## Wireless Network Communication
+MQTT messaging is used for all communication between the Personal Computer and each M5Core2. The topics used are:
+- `"mode"`
+- `"img{n}"`, where `{n}` is the Display Node number (1 through 9)
+- `"anim{n}"`, where `{n}` is the Display Node number (1 through 9)
+- `"distance"`
+- `"orientation"`
+
+Note that when the orientation flips, each display node has to display a different image (e.g. the top left grid becomes the bottom right grid). Therefore, Display Node 1 subscribes to both `"img1"` and `"img9"` (and `"anim1"` and `"anim9"`), etc.
+
+The format of the messages for each topic is described below.
+
+| Topic | Description | Message Contents |
+| - | - | - |
+| `"mode"` | Which display mode the Display Node should be set to. | `"0"` for "Display Off"<br />`"1"` for "Display Image"<br />`"2"` for "Display Animation"<br />`"3"` for "Display Distance" |
+
 The communication scheme used between the PC and Base Node is defined by our custom Hardware Controller Interface (HCI).
 | Preamble | Type | Length | Data field |
 | - | - | - | - |
